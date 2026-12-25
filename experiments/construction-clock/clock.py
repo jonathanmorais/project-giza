@@ -97,6 +97,7 @@ class Sim:
         self.down_ms = [round(x / c.v_down * 1000) for x in spans]
         self.gap_up = round(c.gap_m / c.v_up * 1000)
         self.gap_down = round(c.gap_m / c.v_down * 1000)
+        self.end = SHIFT                         # other studies run longer
         self.t = self.seq = self.new_crew = 0
         self.heap, self.log = [], []
         self.up_in = [{} for _ in range(n)]      # crew -> time it leaves
@@ -141,7 +142,7 @@ class Sim:
         total = sum(self.up_ms[a:b])
         if not self.c.pace:
             return total
-        return round(total / self.c.pace[min(7, self.t // 3600000)])
+        return round(total / self.c.pace[self.t // 3600000 % 8])
 
     def planned(self, key):
         # Crews act on the plan. An overrun task may end at any moment.
@@ -461,14 +462,14 @@ class Sim:
         for seg, start, minutes in self.c.closures:
             self.push(round(start * 60000), "close", seg)
             self.push(round((start + minutes) * 60000), "open", seg)
-        while self.heap and self.heap[0][0] < SHIFT:
+        while self.heap and self.heap[0][0] < self.end:
             self.t = self.heap[0][0]
             while self.heap and self.heap[0][0] == self.t:
                 _, _, kind, arg = heapq.heappop(self.heap)
                 self.apply(kind, arg)
             self.settle()
             self.observe()
-        self.t = SHIFT
+        self.t = self.end
         for key in list(self.why):
             self.release(key)
         return self.summary()

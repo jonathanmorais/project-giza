@@ -1,0 +1,30 @@
+design,reset_min,lines,units_per_line,people
+"8 crews, alternating",0,1,8,312
+"drums, 20 cm radius",0,1,56,228
+"drums, 20 cm radius",1,1,62,264
+"drums, 20 cm radius",2,1,72,322
+"drums, 20 cm radius",3,1,85,400
+"drums, 20 cm radius",4,1,104,514
+"drums, 20 cm radius",5,1,135,566
+"drums, 20 cm radius",6,1,181,738
+"levers, 20 cm radius",0,1,32,256
+"levers, 20 cm radius",1,1,45,360
+"levers, 20 cm radius",2,1,59,472
+"levers, 20 cm radius",3,1,72,576
+"levers, 20 cm radius",4,1,86,688
+"levers, 20 cm radius",5,1,98,784
+"levers, 20 cm radius",6,1,111,888
+"levers, 5 cm radius",0,2,64,1024
+"levers, 5 cm radius",1,2,70,1120
+"levers, 5 cm radius",2,2,77,1232
+"levers, 5 cm radius",3,2,84,1344
+"levers, 5 cm radius",4,2,90,1440
+"levers, 5 cm radius",5,2,96,1536
+"levers, 5 cm radius",6,2,105,1680
+Hodges lever,0,1,40,240
+Hodges lever,1,1,50,300
+Hodges lever,2,1,61,366
+Hodges lever,3,1,72,432
+Hodges lever,4,1,83,498
+Hodges lever,5,2,47,564
+Hodges lever,6,2,52,624

@@ -932,7 +932,7 @@ A mathematical model of quarrying, hauling and levering. Reports Hodges’s time
 
 [Open paper](<https://www.leatherandshoes.nl/wp-content/uploads/2020/12/De_Haan_2009_6_2.pdf>)
 
-Related work · [experiments/construction-clock/README.md](../experiments/construction-clock/README.md)
+Related work · [experiments/construction-clock/README.md](../experiments/construction-clock/README.md) · [experiments/lane-tools/README.md](../experiments/lane-tools/README.md)
 
 ### Extracting limestone blocks in the Old Kingdom: an experiment at Wadi el-Jarf
 

@@ -1,0 +1,121 @@
+group,design,stress,reset_min,people,measure,runs,median,p10,p90,first_load_h
+hauling,"8 crews, alternating",exact times,,312,delivered,1,60,60,60,0.68
+hauling,"8 crews, alternating",10% spread,,312,delivered,20,55,53,56,0.68
+hauling,"8 crews, alternating",20% spread,,312,delivered,20,50,47,52,0.68
+hauling,"8 crews, alternating","fatigue, cool",,312,delivered,1,59,59,59,0.68
+hauling,"8 crews, alternating","fatigue, WBGT 25 C",,312,delivered,1,51,51,51,0.82
+hauling,"8 crews, alternating",friction 0.3,,312,delivered,1,48,48,48,0.68
+hauling,"8 crews, alternating",one stage shut 60 min,,312,delivered,1,55,55,55,0.68
+hauling,"8 crews, alternating",irregular quarry,,312,delivered,20,60,55,62,0.68
+hauling,"8 crews, alternating",middle,,312,delivered,20,46.5,45,48,0.76
+hauling,"8 crews, alternating",hard,,312,delivered,20,28,27,31,1.21
+hauling,"drums, 20 cm radius",exact times,2,304,delivered,1,55,55,55,7.67
+hauling,"drums, 20 cm radius",10% spread,2,302,delivered,20,52,51,53,7.73
+hauling,"drums, 20 cm radius",20% spread,2,304,delivered,20,48,47,49,7.78
+hauling,"drums, 20 cm radius","fatigue, cool",2,302,delivered,1,51,51,51,8.38
+hauling,"drums, 20 cm radius","fatigue, WBGT 25 C",2,298,delivered,1,43,43,43,9.96
+hauling,"drums, 20 cm radius",friction 0.3,2,300,delivered,1,49,49,49,8.82
+hauling,"drums, 20 cm radius",one stage shut 60 min,2,304,delivered,1,48,48,48,7.67
+hauling,"drums, 20 cm radius",irregular quarry,2,306,delivered,20,55,55,55,7.67
+hauling,"drums, 20 cm radius",middle,2,302,delivered,20,44,44,45,9.29
+hauling,"drums, 20 cm radius",hard,5,308,delivered,20,22,20,23,15.29
+hauling,"drums, 20 cm radius",exact times,0,294,delivered,1,60,60,60,7.67
+hauling,"drums, 20 cm radius",10% spread,0,292,delivered,20,60,59,61,7.73
+hauling,"drums, 20 cm radius",exact times,1,294,delivered,1,60,60,60,7.67
+hauling,"drums, 20 cm radius",10% spread,1,294,delivered,20,57,57,59,7.73
+hauling,"drums, 20 cm radius",exact times,3,314,delivered,1,49,49,49,7.67
+hauling,"drums, 20 cm radius",10% spread,3,310,delivered,20,47,47,48,7.73
+hauling,"drums, 20 cm radius",exact times,5,328,delivered,1,40,40,40,7.67
+hauling,"drums, 20 cm radius",10% spread,5,322,delivered,20,39,38,40,7.73
+hauling,"drums, 20 cm radius",exact times,10,286,delivered,1,28,28,28,7.67
+hauling,"drums, 20 cm radius",10% spread,10,292,delivered,20,27,27,28,7.73
+hauling,"levers, 20 cm radius",exact times,2,312,delivered,1,38,38,38,6.92
+hauling,"levers, 20 cm radius",10% spread,2,312,delivered,20,36,35,36,6.92
+hauling,"levers, 20 cm radius",20% spread,2,312,delivered,20,32,32,34,6.94
+hauling,"levers, 20 cm radius","fatigue, cool",2,312,delivered,1,35,35,35,7.54
+hauling,"levers, 20 cm radius","fatigue, WBGT 25 C",2,312,delivered,1,30,30,30,9.09
+hauling,"levers, 20 cm radius",friction 0.3,2,312,delivered,1,38,38,38,6.92
+hauling,"levers, 20 cm radius",one stage shut 60 min,2,312,delivered,1,34,34,34,6.92
+hauling,"levers, 20 cm radius",irregular quarry,2,312,delivered,20,38,38,38,6.92
+hauling,"levers, 20 cm radius",middle,2,312,delivered,20,31,30,32,8.15
+hauling,"levers, 20 cm radius",hard,5,312,delivered,20,12,12,14,16.96
+hauling,"levers, 20 cm radius",exact times,0,312,delivered,1,60,60,60,4.46
+hauling,"levers, 20 cm radius",10% spread,0,312,delivered,20,60,59,61,4.46
+hauling,"levers, 20 cm radius",exact times,1,312,delivered,1,50,50,50,5.69
+hauling,"levers, 20 cm radius",10% spread,1,312,delivered,20,46,45,46,5.7
+hauling,"levers, 20 cm radius",exact times,3,312,delivered,1,30,30,30,8.16
+hauling,"levers, 20 cm radius",10% spread,3,312,delivered,20,29,28,30,8.16
+hauling,"levers, 20 cm radius",exact times,5,312,delivered,1,22,22,22,10.62
+hauling,"levers, 20 cm radius",10% spread,5,312,delivered,20,21,21,22,10.63
+hauling,"levers, 20 cm radius",exact times,10,312,delivered,1,13,13,13,16.79
+hauling,"levers, 20 cm radius",10% spread,10,312,delivered,20,12,12,13,16.8
+hauling,"levers, 5 cm radius",exact times,2,312,delivered,1,14,14,14,20.29
+hauling,"levers, 5 cm radius",10% spread,2,312,delivered,20,13,13,14,20.3
+hauling,"levers, 5 cm radius",20% spread,2,312,delivered,20,12,11,13,20.32
+hauling,"levers, 5 cm radius","fatigue, cool",2,312,delivered,1,13,13,13,22.13
+hauling,"levers, 5 cm radius","fatigue, WBGT 25 C",2,312,delivered,1,10,10,10,26.52
+hauling,"levers, 5 cm radius",friction 0.3,2,312,delivered,1,14,14,14,20.29
+hauling,"levers, 5 cm radius",one stage shut 60 min,2,312,delivered,1,14,14,14,20.29
+hauling,"levers, 5 cm radius",irregular quarry,2,312,delivered,20,14,14,14,20.29
+hauling,"levers, 5 cm radius",middle,2,312,delivered,20,11,10,11,24.52
+hauling,"levers, 5 cm radius",hard,5,312,delivered,20,5,5,6,43.31
+hauling,"levers, 5 cm radius",exact times,0,312,delivered,1,18,18,18,17.82
+hauling,"levers, 5 cm radius",10% spread,0,312,delivered,20,15,15,16,17.84
+hauling,"levers, 5 cm radius",exact times,1,312,delivered,1,16,16,16,19.05
+hauling,"levers, 5 cm radius",10% spread,1,312,delivered,20,14,14,15,19.06
+hauling,"levers, 5 cm radius",exact times,3,312,delivered,1,14,14,14,21.52
+hauling,"levers, 5 cm radius",10% spread,3,312,delivered,20,12,12,13,21.54
+hauling,"levers, 5 cm radius",exact times,5,312,delivered,1,12,12,12,23.99
+hauling,"levers, 5 cm radius",10% spread,5,312,delivered,20,10,10,11,24.0
+hauling,"levers, 5 cm radius",exact times,10,312,delivered,1,9,9,9,30.15
+hauling,"levers, 5 cm radius",10% spread,10,312,delivered,20,8,7,9,30.17
+hauling,Hodges lever,exact times,2,312,delivered,1,48,48,48,6.86
+hauling,Hodges lever,10% spread,2,312,delivered,20,46,45,47,6.91
+hauling,Hodges lever,20% spread,2,312,delivered,20,41.5,41,43,6.96
+hauling,Hodges lever,"fatigue, cool",2,312,delivered,1,44,44,44,7.46
+hauling,Hodges lever,"fatigue, WBGT 25 C",2,312,delivered,1,39,39,39,8.97
+hauling,Hodges lever,friction 0.3,2,312,delivered,1,48,48,48,6.86
+hauling,Hodges lever,one stage shut 60 min,2,312,delivered,1,42,42,42,6.86
+hauling,Hodges lever,irregular quarry,2,312,delivered,20,48,48,48,6.86
+hauling,Hodges lever,middle,2,312,delivered,20,40,39,40,8.24
+hauling,Hodges lever,hard,5,312,delivered,20,18,17,19,15.44
+hauling,Hodges lever,exact times,0,312,delivered,1,60,60,60,5.56
+hauling,Hodges lever,10% spread,0,312,delivered,20,60,59,61,5.59
+hauling,Hodges lever,exact times,1,312,delivered,1,59,59,59,6.21
+hauling,Hodges lever,10% spread,1,312,delivered,20,55,54,56,6.25
+hauling,Hodges lever,exact times,3,312,delivered,1,42,42,42,7.51
+hauling,Hodges lever,10% spread,3,312,delivered,20,39,38,40,7.56
+hauling,Hodges lever,exact times,5,312,delivered,1,32,32,32,8.81
+hauling,Hodges lever,10% spread,5,312,delivered,20,30,30,31,8.87
+hauling,Hodges lever,exact times,10,312,delivered,1,20,20,20,12.06
+hauling,Hodges lever,10% spread,10,312,delivered,20,19,18,19,12.14
+setting,"8 crews, level courses",exact times,,376,set,1,60,60,60,0.68
+setting,"8 crews, level courses",10% spread,,376,set,20,55,52,56,0.68
+setting,"8 crews, level courses",20% spread,,376,set,20,51,48,53,0.68
+setting,"8 crews, level courses","fatigue, cool",,376,set,1,59,59,59,0.68
+setting,"8 crews, level courses","fatigue, WBGT 25 C",,376,set,1,52,52,52,0.82
+setting,"8 crews, level courses",friction 0.3,,376,set,1,47,47,47,0.68
+setting,"8 crews, level courses",one stage shut 60 min,,376,set,1,54,54,54,0.68
+setting,"8 crews, level courses",irregular quarry,,376,set,20,60,57,62,0.68
+setting,"8 crews, level courses",middle,,376,set,20,47,45,48,0.76
+setting,"8 crews, level courses",hard,,376,set,20,29,28,31,1.21
+setting,"8 crews, small pyramids",exact times,2,376,set,20,61,57,63,0.68
+setting,"8 crews, small pyramids",10% spread,2,376,set,20,55,52,58,0.68
+setting,"8 crews, small pyramids",20% spread,2,376,set,20,49.5,47,55,0.68
+setting,"8 crews, small pyramids","fatigue, cool",2,376,set,20,60,58,64,0.68
+setting,"8 crews, small pyramids","fatigue, WBGT 25 C",2,376,set,20,52,49,55,0.82
+setting,"8 crews, small pyramids",friction 0.3,2,376,set,20,47.5,47,50,0.68
+setting,"8 crews, small pyramids",one stage shut 60 min,2,376,set,20,54,52,60,0.68
+setting,"8 crews, small pyramids",irregular quarry,2,376,set,20,59.5,57,64,0.68
+setting,"8 crews, small pyramids",middle,2,376,set,20,45,45,49,0.76
+setting,"8 crews, small pyramids",hard,5,376,set,20,28,26,33,1.21
+setting,"8 crews, small pyramids",exact times,0,376,set,20,60,58,62,0.68
+setting,"8 crews, small pyramids",10% spread,0,376,set,20,55,51,57,0.68
+setting,"8 crews, small pyramids",exact times,1,376,set,20,60,58,62,0.68
+setting,"8 crews, small pyramids",10% spread,1,376,set,20,55,52,56,0.68
+setting,"8 crews, small pyramids",exact times,3,376,set,20,58,54,62,0.68
+setting,"8 crews, small pyramids",10% spread,3,376,set,20,56,52,58,0.68
+setting,"8 crews, small pyramids",exact times,5,376,set,20,48,44,52,0.68
+setting,"8 crews, small pyramids",10% spread,5,376,set,20,48,42,52,0.68
+setting,"8 crews, small pyramids",exact times,10,376,set,20,33,30,37,0.68
+setting,"8 crews, small pyramids",10% spread,10,376,set,20,34,31,38,0.68

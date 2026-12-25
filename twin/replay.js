@@ -11,9 +11,13 @@ import e2 from "../experiments/construction-clock/logs/summit-2-places.json";
 import e1 from "../experiments/construction-clock/logs/summit-1-place.json";
 import s4 from "../experiments/construction-clock/logs/setting-4-teams.json";
 import s2 from "../experiments/construction-clock/logs/setting-2-teams.json";
+import t1 from "../experiments/lane-tools/logs/crews-alternating.json";
+import t2 from "../experiments/lane-tools/logs/drums.json";
+import t3 from "../experiments/lane-tools/logs/levers.json";
+import t4 from "../experiments/lane-tools/logs/small-pyramids.json";
 
 const $ = (id) => document.getElementById(id),
-  logs = [a, b, c, d, e2, e1, s4, s2],
+  logs = [a, b, c, d, e2, e1, s4, s2, t1, t2, t3, t4],
   UP = "#f2a65a",
   DOWN = "#5cc9c0",
   SHUT = "#ff6b5e",
@@ -117,21 +121,31 @@ function world() {
       ),
     );
     const side = (e) => [[R, e, 0], [road.foot, e, 0], [r, e, z]];
-    mesh(
-      [...side(-6), ...side(6)],
-      [[0, 1, 2], [5, 4, 3], [1, 4, 5], [1, 5, 2]],
-      0x7f7058,
-    );
+    if (log.path !== "face")
+      mesh(
+        [...side(-6), ...side(6)],
+        [[0, 1, 2], [5, 4, 3], [1, 4, 5], [1, 5, 2]],
+        0x7f7058,
+      );
     log.edges_m.slice(1).forEach((x, i) => {
       const from = V(place(log, log.edges_m[i])),
         to = V(place(log, x)),
         strip = new T.Mesh(box, new T.MeshBasicMaterial({ color: 0x4a5b5b }));
-      strip.scale.set(from.distanceTo(to) - 3, 0.6, 5);
+      strip.scale.set(from.distanceTo(to) * (log.tool ? 0.8 : 1) - (log.tool ? 0 : 3), 0.6, 5);
       strip.position.copy(from).lerp(to, 0.5).add(new T.Vector3(0, 0.6, 0));
       strip.rotation.z = -Math.atan2(to.y - from.y, from.x - to.x);
       lane.add(strip);
       strips.push(strip);
-      if (i < log.edges_m.length - 2) {
+      if (log.tool) {
+        // One fixed station per stretch: a drum's walking circle or a frame.
+        const wide = log.tool === "drum",
+          rig = new T.Mesh(
+            wide ? new T.CylinderGeometry(4, 4, 1, 20) : new T.BoxGeometry(2, 5, 2),
+            new T.MeshStandardMaterial({ color: 0xd8c08f, roughness: 1 }),
+          );
+        rig.position.copy(from).lerp(to, 0.5).add(new T.Vector3(0, wide ? 1 : 2.5, i % 2 ? 11 : -11));
+        lane.add(rig);
+      } else if (i < log.edges_m.length - 2) {
         const bay = new T.Mesh(box, new T.MeshStandardMaterial({ color: 0xd8c08f, roughness: 1 }));
         bay.scale.set(16, 1.2, 36);
         bay.position.copy(to);
@@ -175,6 +189,8 @@ function world() {
       const h = up ? 8 : 4;
       o.visible = true;
       o.scale.set(up ? 10 : 7, h, up ? 8 : 6);
+      // Stations are close together, so relay loads are drawn smaller.
+      if (data.log.tool) o.scale.multiplyScalar(0.6);
       o.position.copy(V(p)).add(new T.Vector3(0, h / 2 + 1, 0));
       o.material.color.set(k.at === "base" ? "#93a5a3" : up ? UP : DOWN);
     }
@@ -192,6 +208,17 @@ function world() {
         p = [edge[0] - 8 - (k.seat % 8) * 9, -22 - Math.floor(k.seat / 8) * 9, edge[2]];
         while (p[1] < -52) p = [p[0] - 4.5, p[1] + 31.5, p[2] + 5];
         lift = (1 - k.done) * 6;
+        if (data.log.layout === "piles") {
+          // Small stepped piles of 14 blocks: nine, four, one.
+          const pile = Math.floor(k.seat / 14),
+            j = k.seat % 14,
+            [side, level, q] = j < 9 ? [3, 0, j] : j < 13 ? [2, 1, j - 9] : [1, 2, 0];
+          p = [
+            edge[0] - 14 - (pile % 3) * 27 - ((q % side) - (side - 1) / 2) * 7,
+            -26 - Math.floor(pile / 3) * 27 - (Math.floor(q / side) - (side - 1) / 2) * 7,
+            edge[2] + level * 4.7,
+          ];
+        }
       }
       o.visible = true;
       o.scale.set(6, 4.5, 6);
@@ -201,8 +228,9 @@ function world() {
     paint();
   }
   function aim() {
-    controls.target.set(365, 5, 0);
-    cam.position.set(610, 300, 690);
+    const near = data?.log.path === "face";
+    controls.target.set(near ? 40 : 365, near ? 25 : 5, 0);
+    cam.position.set(near ? 330 : 610, near ? 170 : 300, near ? 260 : 690);
     controls.update();
     paint();
   }
@@ -245,7 +273,7 @@ function drawChart() {
   }
   g.textAlign = "right";
   g.fillText("0 m", pad.l - 6, Y(0) + 4);
-  g.fillText(Math.round(length) + " m", pad.l - 6, Y(length) + 6);
+  g.fillText(Math.round(log.path === "face" ? log.config.height_m : length) + " m", pad.l - 6, Y(length) + 6);
   g.textAlign = "center";
   for (let i = 0; i <= 8; i++) g.fillText(i + " h", X(i * 3600000) - (i === 8 ? 8 : 0), h - 8);
   const open = new Map();
@@ -262,12 +290,14 @@ function drawChart() {
     const up = e.dir === "up",
       from = log.edges_m[up ? e.seg : e.seg + 1],
       to = log.edges_m[up ? e.seg + 1 : e.seg],
+      start = Math.max(e.t, 0),
       end = Math.min(e.until, log.end),
-      f = (end - e.t) / (e.until - e.t);
+      at = (v) => Y(from + ((to - from) * (v - e.t)) / (e.until - e.t));
+    if (end <= start) continue;
     g.strokeStyle = up ? UP : DOWN;
     g.beginPath();
-    g.moveTo(X(e.t), Y(from));
-    g.lineTo(X(end), Y(from + (to - from) * f));
+    g.moveTo(X(start), at(start));
+    g.lineTo(X(end), at(end));
     g.stroke();
   }
 }
@@ -297,8 +327,8 @@ const clock = (ms) =>
   [3600000, 60000, 1000].map((v, i) => String(Math.floor(ms / v) % (i ? 60 : 99)).padStart(2, "0")).join(":");
 function describe(k) {
   if (k.at === "base") return "At base";
-  if (k.at === "segment") return `${k.dir === "up" ? "Hauling" : "Returning"} · ${Math.round(k.x)} m`;
-  const spot = k.at === "summit" ? "Summit" : `Bay ${k.node}`;
+  if (k.at === "segment") return `${k.dir === "up" ? "Going up" : "Returning"} · ${data.log.path === "face" ? Math.round(place(data.log, k.x)[2]) + " m high" : Math.round(k.x) + " m"}`;
+  const spot = k.at === "summit" ? "Summit" : `${data.log.tool ? "Station" : "Bay"} ${k.node}`;
   return k.reason ? `${spot} · ${k.reason} · ${Math.round((t - k.since) / 60000)} min` : `${spot} · unloading`;
 }
 function go(v) {
@@ -325,7 +355,7 @@ function go(v) {
     ...s.crews.map((k) => {
       const li = document.createElement("li"),
         name = document.createElement("b");
-      name.textContent = `Crew ${k.id + 1}`;
+      name.textContent = `${data.log.unit ?? "Crew"} ${k.id + 1}`;
       li.dataset.state = k.at === "base" ? "base" : k.dir;
       li.append(name, " " + describe(k));
       return li;
@@ -366,11 +396,13 @@ $("time").oninput = (e) => {
 $("summit").onclick = () => view?.summit();
 $("fit").onclick = () => view?.aim();
 function load(log, at = 0) {
-  const next = prepare(log);
+  const next = prepare(log),
+    moved = data?.log.path !== log.path;
   data = next;
   stop();
   $("time").max = log.end;
   view?.setup();
+  if (moved) view?.aim();
   drawChart();
   const s = log.summary;
   $("result").textContent =
@@ -378,7 +410,8 @@ function load(log, at = 0) {
     (log.config.set_teams ? `${s.set} blocks were set. ` : "") +
     (s.sustains
       ? `The ${log.config.interval_min}-minute interval holds.`
-      : `The ${log.config.interval_min}-minute interval does not hold.`);
+      : `The ${log.config.interval_min}-minute interval does not hold.`) +
+    (log.people ? ` ${log.people} people. The shift starts with loads already on the way.` : "");
   go(at);
 }
 logs.forEach((log, i) => $("scenario").add(new Option(log.title, i)));

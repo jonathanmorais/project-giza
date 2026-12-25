@@ -111,3 +111,7 @@ Documentary analysis of Papyrus Jarf B, days 26–27, with an investigation boar
 ## Construction clock: one lane, replayable log (issue #14)
 
 [Report](construction-clock/README.md) · `python3 experiments/construction-clock/study.py --check` (stdlib, deterministic). A separate event-driven implementation agrees with all 42 published return-traffic verdicts and with the ~110 m bay limit at 8 min. Adds finite crews, alternating priority and lane closures, records why each crew waited, and replays the log in `web/replay.html`. Stress runs add sourced ranges for speed, fatigue and quarry output, and show that eight crews and 55 loads are a best case. One lane and one shift only; no duration for the whole build. Provisional, needs human review; maintainer to assign registry ID.
+
+## Gabriel's tools on the hauling lane (issue #14)
+
+[Report](lane-tools/README.md) · `python3 experiments/lane-tools/compare.py --check` (stdlib, seeded). Compares drums in series, paired levers and small pyramids first, all credited to Gabriel Correa Soares, with eight alternating crews at equal workforce. Drums tie at a one-minute reset and fall behind at two. The reset time is not measured. Provisional, needs human review; maintainer to assign registry ID.
